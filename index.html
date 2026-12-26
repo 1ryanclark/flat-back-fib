@@ -112,14 +112,14 @@ const bg=(n,i)=>`background-image:url(${file(g.num)});background-position:${i*10
 const board=()=>{const[a,b]=tally();return`<div class="board"><span>Me</span><b>${a}-${b}</b><span>${ch&&ch.num===g.num?`${esc(ch.name)} got ${ch.a}-${6-ch.a}`:'The Nineties'}</span></div>`};
 const look=n=>{document.body.className=n===undefined?'':'pg r'+n};
 /* Challenge link: #beat-4-p3-Ryan means Ryan scored 4 on packet 3. Nothing is stored anywhere but the link. */
-const readDare=()=>{const m=/^#(?:warmup-)?beat-([0-6])-p(\d{1,4})(?:-([A-Za-z]{1,12}))?$/.exec(location.hash);if(!m)return null;const num=+m[2];return num>=1&&num<=numOn(dayStr())+(TESTER?30:1)?{a:+m[1],num,name:m[3]||'Your mate'}:null};
+const readDare=()=>{const m=/^#(?:warmup-)?beat-([0-6])-p(\d{1,4})(?:-([A-Za-z]{1,12}))?$/.exec(location.hash);if(!m)return null;const num=+m[2];return num>=1&&num<=numOn(dayStr())+(TESTER||MODE?30:1)?{a:+m[1],num,name:m[3]||'Your mate'}:null};
 function begin(num,btn){
  if(btn){btn.disabled=true;(btn.querySelector('b')||btn).textContent='Opening…'}let went=false;
  /* the clock starts once the photos have loaded, or after 8 seconds */
  const go=()=>{if(went)return;went=true;g={num,pk:(num-1)%PACKS.length,day:dayStr(),picks:[],start:Date.now(),shown:false,via:!!(ch&&ch.num===num)};save();show()},im=new Image();im.onload=im.onerror=go;im.src=file(num);setTimeout(go,8000);
 }
 function home(){
- look();const d=dayStr(),today=numOn(d),s=streakNow(),dn=get('done')||{},dare=ch&&!dn[ch.num]?ch:null,num=dare?dare.num:today;
+ look();const d=dayStr(),today=numOn(d),s=streakNow(),dn=get('done')||{},dare=ch&&!dn[ch.num]?ch:null,num=dare?dare.num:MODE?get('wp')||1:today;
  app.innerHTML=`<section id="home">${dare?`<div class="dare">${esc(dare.name)} got ${dare.a}-${6-dare.a}<small>Same packet, same ten seconds. Beat that.</small></div>`:''}<button class="pack" id="go" aria-label="Flat Back Fib. Open the packet to play"><i></i><img src="packm.webp" width="800" height="1040" alt=""><i></i><b>${dare?'Take the challenge':'Open today’s packet'}</b></button><p>Four stickers a page. One’s a fib. Ten seconds to spot it.</p><p class="no">Packet ${num}${num===today?', '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):''}${s?`<br>Streak: ${s} day${s>1?'s':''}`:''}</p></section>`;
  if(d<START&&!MODE){$('go').disabled=true;$('go').querySelector('b').textContent='Kicks off 1 January';return}
  new Image().src=file(num);$('go').onclick=()=>begin(num,$('go'));
@@ -162,17 +162,18 @@ function end(){
  app.innerHTML=`<section id="end"><div class="trio">${[0,1,2].map(i=>lad(i,vs?a>vs.a:a>b)).join('')}</div><div class="score">Full time<div>${a}-${b}</div>Me v The Nineties</div>${vs?`<div class="vs"><b>${a>vs.a?`You beat ${esc(vs.name)}`:a<vs.a?`${esc(vs.name)} wins`:'Honours even'}</b>You got ${a}, ${esc(vs.name)} got ${vs.a}. ${a>vs.a?'Send it straight back.':a<vs.a?'Bragging rights lost.':'Nobody’s happy.'}</div>`:own?'<div class="vs"><b>Your own challenge</b>Send it to a mate. On their phone it opens a new game.</div>':`<p class="lead">${line}</p>`}
  <div class="dots">${pack().map((r,i)=>{const k=g.picks[i]===r.fib;return`<div class="${k?'':'n'}"><span class="pic" style="${bg(i,r.fib)}"></span>${k?'Got':'Need'}</div>`}).join('')}</div>
  <div class="duel"><label for="nm">Your name <input id="nm" maxlength="12" autocomplete="off" placeholder="First name, if you like"></label><a class="btn" id="wa" target="_blank" rel="noopener">Challenge a mate on WhatsApp</a><button class="alt" id="copy">Copy challenge</button><textarea id="txt" aria-label="Text to copy" readonly hidden rows="4"></textarea></div>
- ${today?`<p>Streak: ${s} day${s===1?'':'s'}. <span id="nx"></span></p>`:(get('done')||{})[numOn(dayStr())]?'<p>You’ve already played today’s packet.</p>':'<button id="now">Open today’s packet</button>'}${TESTER?'<div class="two"><button class="txt" id="skip">Testing: skip to tomorrow</button><button class="txt" id="try">Testing: be the mate</button></div>':''}</section>`;
+ ${MODE?`<div class="two"><button id="again">Play again</button><button id="nextp">Packet ${g.num%PACKS.length+1}</button></div><p>Warm-up only. Play as often as you like.</p>`:today?`<p>Streak: ${s} day${s===1?'':'s'}. <span id="nx"></span></p>`:(get('done')||{})[numOn(dayStr())]?'<p>You’ve already played today’s packet.</p>':'<button id="now">Open today’s packet</button>'}${TESTER?'<div class="two"><button class="txt" id="skip">Testing: skip to tomorrow</button><button class="txt" id="try">Testing: be the mate</button></div>':''}</section>`;
  const set=()=>{$('wa').href='https://wa.me/?text='+encodeURIComponent(shareText());$('copy').textContent='Copy challenge'};
  $('nm').value=get('name')||'';$('nm').oninput=()=>{put('name',$('nm').value);set()};set();
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());$('copy').textContent='Copied'}catch{const t=$('txt');t.hidden=false;t.value=shareText();t.focus();t.select();$('copy').textContent='Select the text below to copy'}};
+ if($('again')){const go=n=>{const x={...get('done')};delete x[n];put('done',x);put('wp',n);ch=null;g=null;put('game',null);show()};$('again').onclick=()=>go(g.num);$('nextp').onclick=()=>go(g.num%PACKS.length+1)}
  if($('now'))$('now').onclick=()=>begin(numOn(dayStr()),$('now'));
  /* countdown to the next packet, at midnight on the player's own clock */
  if($('nx')){const left=()=>{if(g&&g.day!==dayStr())return show();const n=new Date(),m=Math.ceil((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/6e4);$('nx').textContent=`Next packet in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m.`};left();tick=setInterval(left,2e4)}
  if(TESTER){$('skip').onclick=()=>{put('skip',(get('skip')||0)+1);g=null;ch=null;put('game',null);show()};
   $('try').onclick=()=>{const d={...get('done')};delete d[g.num];put('done',d);ch={a:tally()[0],num:g.num,name:(get('name')||'').replace(/[^A-Za-z]/g,'').slice(0,12)||'Your mate'};g=null;put('game',null);show()}}
 }
-const start=d=>{if(MODE==='mate.'&&!d?.g){const o=get('game');if(o&&o.picks.length>=5&&!o.shown){put('game',null);put('done',{})}}g=d?.g||get('game')||null;if(g){g.num??=numOn(g.day);if(!PACKS[g.pk]||(g.num-1)%PACKS.length!==g.pk)g=null}ch=readDare()||d?.ch||null;show()};
+const start=d=>{if(MODE&&!d?.g){const o=get('game');if(o&&o.picks.length>=5&&!o.shown){put('game',null);put('done',{})}}g=d?.g||get('game')||null;if(g){g.num??=numOn(g.day);if(!PACKS[g.pk]||(g.num-1)%PACKS.length!==g.pk)g=null}ch=readDare()||d?.ch||null;show()};
 addEventListener('hashchange',()=>{if(modeOf(location.hash)!==MODE)return location.reload();const c=readDare();if(c){ch=c;if(!g||(g.picks.length>=5&&!g.shown))show()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!g||(g.day!==dayStr()&&g.picks.length>=5&&!g.shown)))show()});
 window.claude?.hot?.snapshot?.(()=>({g,ch}));
