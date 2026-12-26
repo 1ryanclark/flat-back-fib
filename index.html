@@ -3,7 +3,7 @@
 <title>Flat Back Fib</title>
 <meta name="description" content="Three true, one made up. Spot the 90s football fib in ten seconds.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Flat Back Fib"><meta property="og:description" content="Three true, one made up. Spot the 90s football fib in ten seconds."><meta property="og:image" content="https://1ryanclark.github.io/flat-back-fib/preview.jpg"><meta property="og:url" content="https://1ryanclark.github.io/flat-back-fib/">
+<meta property="og:title" content="Flat Back Fib: the 90s football quiz"><meta property="og:description" content="Four stories, one’s made up. Ten seconds to spot the fib. Free, no sign-up."><meta property="og:image" content="https://1ryanclark.github.io/flat-back-fib/preview2.jpg"><meta property="og:url" content="https://1ryanclark.github.io/flat-back-fib/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
@@ -120,7 +120,7 @@ function begin(num,btn){
 }
 function home(){
  look();const d=dayStr(),today=numOn(d),s=streakNow(),dn=get('done')||{},dare=ch&&!dn[ch.num]?ch:null,num=dare?dare.num:MODE?get('wp')||1:today;
- app.innerHTML=`<section id="home">${dare?`<div class="dare">${esc(dare.name)} got ${dare.a}-${6-dare.a}<small>Same packet, same ten seconds. Beat that.</small></div>`:''}<button class="pack" id="go" aria-label="Flat Back Fib. Open the packet to play"><i></i><img src="packm.webp" width="800" height="1040" alt=""><i></i><b>${dare?'Take the challenge':'Open today’s packet'}</b></button><p>Four stickers a page. One’s a fib. Ten seconds to spot it.</p><p class="no">Packet ${num}${num===today?', '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):''}${s?`<br>Streak: ${s} day${s>1?'s':''}`:''}</p></section>`;
+ app.innerHTML=`<section id="home">${dare?`<div class="dare">Can you beat ${dare.name==='Your mate'?'your mate':esc(dare.name)}?<small>${esc(dare.name)} got ${dare.a}-${6-dare.a}. Same packet, same questions.</small></div>`:''}<button class="pack" id="go" aria-label="Flat Back Fib. Open the packet to play"><i></i><img src="packm.webp" width="800" height="1040" alt=""><i></i><b>${dare?'Take the challenge':'Open today’s packet'}</b></button><p>Four stickers a page. One’s a fib. Ten seconds to spot it.</p><p class="no">Packet ${num}${num===today?', '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):''}${s?`<br>Streak: ${s} day${s>1?'s':''}`:''}</p></section>`;
  if(d<START&&!MODE){$('go').disabled=true;$('go').querySelector('b').textContent='Kicks off 1 January';return}
  new Image().src=file(num);$('go').onclick=()=>begin(num,$('go'));
 }
@@ -156,7 +156,7 @@ function reveal(){
  $('next').onclick=()=>{g.shown=false;g.start=Date.now();save();show()};
 }
 const dareLink=()=>{const n=(get('name')||'').replace(/[^A-Za-z]/g,'').slice(0,12);return`${LINK}#${MODE?'warmup-':''}beat-${tally()[0]}-p${g.num}${n?'-'+n:''}`};
-const shareText=()=>{const[a,b]=tally();return`Full time: Me ${a}-${b} The Nineties. Beat that.\n${pack().map((r,i)=>g.picks[i]===r.fib?(r.gold?'🏆':'⚽'):'❌').join('')}\nFlat Back Fib, packet ${g.num}: ${dareLink()}`};
+const shareText=()=>{const[a,b]=tally(),n=(get('name')||'').trim().slice(0,12);return`Can you beat ${n?n+(/s$/i.test(n)?'’':'’s'):'my'} ${a}-${b}?\n${pack().map((r,i)=>g.picks[i]===r.fib?(r.gold?'🏆':'⚽'):'❌').join('')}\n\nFlat Back Fib: the 90s football quiz. Four stories, one’s made up. ${SECS} seconds to spot the fib.\n\nPlay free, no sign-up: ${dareLink()}`};
 function end(){
  look(2);const[a,b]=tally(),s=streakNow(),today=g.num===numOn(dayStr()),vs0=ch&&ch.num===g.num?ch:null,own=vs0&&!g.via&&vs0.a===a&&vs0.name===((get('name')||'').replace(/[^A-Za-z]/g,'').slice(0,12)||'Your mate'),vs=own?null:vs0,line=['A clean sheet, for the wrong team.','Relegation form.','Relegation form.','A brave draw. The fans will still clap.','Three points and a lie-in.','Top of the table stuff.','Perfect. Were you even outside in the 90s?'][a];
  app.innerHTML=`<section id="end"><div class="trio">${[0,1,2].map(i=>lad(i,vs?a>vs.a:a>b)).join('')}</div><div class="score">Full time<div>${a}-${b}</div>Me v The Nineties</div>${vs?`<div class="vs"><b>${a>vs.a?`You beat ${esc(vs.name)}`:a<vs.a?`${esc(vs.name)} wins`:'Honours even'}</b>You got ${a}, ${esc(vs.name)} got ${vs.a}. ${a>vs.a?'Send it straight back.':a<vs.a?'Bragging rights lost.':'Nobody’s happy.'}</div>`:own?'<div class="vs"><b>Your own challenge</b>Send it to a mate. On their phone it opens a new game.</div>':`<p class="lead">${line}</p>`}
