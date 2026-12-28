@@ -1,6 +1,6 @@
 # Flat Back Fib
 
-A free daily 90s football game for phones. Three claims are true, one is made up. Spot the fib in ten seconds.
+A free daily 90s football game for phones. Three claims are true, one is made up. Spot the fib in twelve seconds.
 
 Spoiler warning: the answers are in these files.
 
