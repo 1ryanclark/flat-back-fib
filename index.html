@@ -67,6 +67,7 @@ details{margin-top:8px;font-size:15px;font-weight:500}summary{min-height:44px;di
 #home.has{gap:10px}#home.has .pack{max-width:calc((100vh - 290px)*.72);min-width:200px}
 .rip{display:grid;justify-items:center;width:100%;position:relative}.rip>*{grid-area:1/1}.pack{touch-action:pan-y}
 .fan{position:relative;width:200px;visibility:hidden}.fan i{position:absolute;top:8%;left:50%;width:112px;margin-left:-56px;aspect-ratio:3/4;border:5px solid var(--paper);box-shadow:0 2px 6px #0009;background-color:#7a7462}
+.dusk{position:fixed;inset:0;background:#111c44;z-index:-1;pointer-events:none}
 .top{pointer-events:none;z-index:2}.go .fan{visibility:visible}.go .pack{cursor:default}
 .has.bk .pack{max-width:calc((100vh - 338px)*.72)!important}.bk .txt,#home .txt{min-height:44px;color:#fff;width:auto;padding:4px 14px}
 #album{display:grid;gap:14px;padding-top:12px}.cover{background:#111c44;color:#fff;padding:12px 14px 13px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;box-shadow:0 1px 4px #0008}.cover h2{font:400 32px/1.15 var(--a)}.cover b{font:400 26px/1.15 var(--a);color:var(--yel)}.cover p,.bar{grid-column:1/-1}.bar{height:12px;background:#0b0d12}.bar i{display:block;height:100%;background:var(--yel)}
@@ -78,8 +79,8 @@ dialog{border:0;background:var(--paper);color:var(--ink);width:min(340px,calc(10
 .keep{text-align:left}.keep[open]{background:var(--paper);box-shadow:0 1px 4px #0007;padding:0 14px 12px;margin-bottom:84px}.keep ol{margin:0;padding-left:24px;display:grid;gap:10px;font-size:17px}.keep li::marker{font-weight:700}.keep p{margin-top:12px;font-size:16px}
 .ico{width:30px;height:30px;padding:4px;vertical-align:middle;margin:-4px 2px;background:#fff;border:1px solid #b5ae96;border-radius:50%;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:no-preference){.go .top{animation:tear .62s ease-in forwards;transform-origin:100% 8%}@keyframes tear{0%{transform:rotate(-2deg)}45%{transform:rotate(9deg)}100%{transform:translate(110px,-190px) rotate(64deg);opacity:0}}
-.go #go{animation:drop 1.3s ease-in forwards}@keyframes drop{0%,8%{transform:rotate(-2deg)}14%{transform:rotate(-3.4deg)}22%{transform:rotate(-1deg)}30%,62%{transform:rotate(-2deg);opacity:1}100%{transform:translateY(75vh) rotate(5deg);opacity:1}}
-.fan i{animation:f0 .75s .42s cubic-bezier(.2,1.2,.4,1) both}.fan i:nth-child(2){animation-name:f1;animation-delay:.47s}.fan i:nth-child(3){animation-name:f2;animation-delay:.52s}.fan i:nth-child(4){animation-name:f3;animation-delay:.57s}
+.go #go{animation:drop 1.1s ease-in forwards;will-change:transform}@keyframes drop{0%,8%{transform:rotate(-2deg)}14%{transform:rotate(-3.4deg)}22%{transform:rotate(-1deg)}30%,62%{transform:rotate(-2deg);opacity:1}100%{transform:translateY(110vh) rotate(5deg);opacity:1}}
+#home:has(.go)>:not(.rip){opacity:0;transition:opacity .3s .5s}.fan i{animation:f0 .6s .34s cubic-bezier(.2,1.2,.4,1) both}.fan i:nth-child(2){animation-name:f1;animation-delay:.38s}.fan i:nth-child(3){animation-name:f2;animation-delay:.42s}.fan i:nth-child(4){animation-name:f3;animation-delay:.46s}
 @keyframes f0{from{transform:translateY(40px)}to{transform:translate(-94px,-44px) rotate(-20deg)}}@keyframes f1{from{transform:translateY(40px)}to{transform:translate(-33px,-70px) rotate(-7deg)}}@keyframes f2{from{transform:translateY(40px)}to{transform:translate(33px,-70px) rotate(7deg)}}@keyframes f3{from{transform:translateY(40px)}to{transform:translate(94px,-44px) rotate(20deg)}}}
 #home .vs{color:var(--ink)}
 .dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.dots div{background:var(--paper);color:#0b6b2e;padding:3px 3px 4px;font:400 17px/1.2 var(--a)}.dots .pic{aspect-ratio:1;display:block}.dots .n{background:#0002;outline:2px dashed #1117;outline-offset:-2px;color:var(--ink)}.dots .n .pic{filter:grayscale(1);opacity:.35}
@@ -153,9 +154,20 @@ const readDare=()=>{const m=/^#(?:warmup-)?(?:beat|reply)-([0-6])-p(\d{1,4})(?:-
 function begin(num,btn){
  if(btn.disabled)return;btn.disabled=true;let went=false;
  /* the clock starts once the packet is open and the photos have loaded (or after 8 seconds) */
- const go=()=>{if(went)return;went=true;g={num,pk:(num-1)%PACKS.length,day:dayStr(),picks:[],start:Date.now(),shown:false,via:!!(ch&&ch.num===num)};save();show()};
- const im=new Image(),loaded=new Promise(r=>{im.onload=im.onerror=r;im.src=file(num);setTimeout(r,8000)});
+ const go=()=>{if(went)return;went=true;g={num,pk:(num-1)%PACKS.length,day:dayStr(),picks:[],start:Date.now(),shown:false,via:!!(ch&&ch.num===num)};
+  const box=btn.closest('.rip.go'),from=box&&[...box.querySelectorAll('.fan i')].map(e=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:e.offsetWidth}});
+  if(from)g.start+=750;save();show();if(from)deal(from)};
+ const im=new Image(),loaded=new Promise(r=>{im.src=file(num);im.decode().then(r,r);setTimeout(r,8000)});
  Promise.all([loaded,rip(num,btn)]).then(go);
+}
+/* the clock is held for 750ms while this plays */
+function deal(from){
+ const ease='cubic-bezier(.35,.05,.2,1)',sheet=document.createElement('div');sheet.className='dusk';document.body.append(sheet);
+ sheet.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'}).onfinish=()=>sheet.remove();setTimeout(()=>sheet.remove(),1200);
+ app.querySelectorAll('.board,.head,.time').forEach(e=>e.animate([{transform:'translateY(-150px)'},{transform:'none'}],{duration:480,delay:80,easing:ease,fill:'backwards'}));
+ app.querySelectorAll('.play li').forEach((li,i)=>{li.style.animation='none';const b=li.firstElementChild,r=b.getBoundingClientRect(),f=from[i];
+  b.animate([{transform:`translate(${f.x-r.left-r.width/2}px,${f.y-r.top-r.height/2}px) rotate(${[-20,-7,7,20][i]}deg) scale(${f.w/r.width})`},{transform:'none'}],{duration:560,delay:i*45,easing:ease,fill:'backwards'});
+  b.firstElementChild.animate([{opacity:0},{opacity:1}],{duration:240,delay:400+i*45,fill:'backwards'})});
 }
 /* tear the top off, stickers fan out, wrapper drops away */
 function rip(num,btn){
@@ -165,7 +177,7 @@ function rip(num,btn){
  btn.style.clipPath=`polygon(${edge.join()},110% 105%,-10% 105%)`;box.append(top);
  box.querySelector('.fan').innerHTML=[0,1,2,3].map(i=>`<i class="pic" style="background-image:url(${file(num)});background-position:${i*100/3}% 0"></i>`).join('');
  box.classList.add('go');try{navigator.vibrate?.(35)}catch{}
- return new Promise(r=>setTimeout(r,1350));
+ return new Promise(r=>setTimeout(r,1080));
 }
 /* album = {packet index:[per page: 1 spotted, 0 missed]}. Spotted ones stay, even if the packet comes round again. */
 const TOTAL=PACKS.length*5,stuck=()=>Object.values(get('album')||{}).flat().filter(Boolean).length,albumWord=()=>`Your album: ${stuck()} of ${TOTAL}`;
