@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Flat Back Fib: the 90s football quiz"><meta property="og:description" content="Four stories, one’s made up. Twelve seconds to spot the fib. Free, no sign-up."><meta property="og:image" content="https://1ryanclark.github.io/flat-back-fib/preview3.jpg"><meta property="og:url" content="https://1ryanclark.github.io/flat-back-fib/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon48.png"><link rel="apple-touch-icon" href="icon180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Flat Back Fib">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#111c44;--yel:#ffd21a;--red:#d3202b;--paper:#fffdf3;--c:#1846b0;--a:Anton,Impact,"Arial Narrow",sans-serif;--b:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
@@ -64,6 +65,21 @@ details{margin-top:8px;font-size:15px;font-weight:500}summary{min-height:44px;di
 .run path{fill:#0000;stroke:#8b8671;stroke-width:1.6;stroke-dasharray:3 2.5}.run text{font:400 16px var(--a);text-anchor:middle;fill:var(--yel)}
 .run .on path{fill:var(--c);stroke:var(--ink);stroke-dasharray:none}.run .sub path{fill:#0b6b2e;stroke:var(--ink);stroke-dasharray:none}.run .sub text{fill:#fff}.run .off path{fill:#d9d2bb;stroke:#b5ae96;stroke-dasharray:none}.run .now path{fill:var(--yel);stroke:var(--ink);stroke-width:2.4;stroke-dasharray:none}.run .now{font-weight:700}
 #home.has{gap:10px}#home.has .pack{max-width:calc((100vh - 290px)*.72);min-width:200px}
+.rip{display:grid;justify-items:center;width:100%;position:relative}.rip>*{grid-area:1/1}.pack{touch-action:pan-y}
+.fan{position:relative;width:200px;visibility:hidden}.fan i{position:absolute;top:8%;left:50%;width:112px;margin-left:-56px;aspect-ratio:3/4;border:5px solid var(--paper);box-shadow:0 2px 6px #0009;background-color:#7a7462}
+.top{pointer-events:none;z-index:2}.go .fan{visibility:visible}.go .pack{cursor:default}
+.has.bk .pack{max-width:calc((100vh - 338px)*.72)!important}.bk .txt,#home .txt{min-height:44px;color:#fff;width:auto;padding:4px 14px}
+#album{display:grid;gap:14px;padding-top:12px}.cover{background:#111c44;color:#fff;padding:12px 14px 13px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;box-shadow:0 1px 4px #0008}.cover h2{font:400 32px/1.15 var(--a)}.cover b{font:400 26px/1.15 var(--a);color:var(--yel)}.cover p,.bar{grid-column:1/-1}.bar{height:12px;background:#0b0d12}.bar i{display:block;height:100%;background:var(--yel)}
+.leaf{background:var(--paper);box-shadow:0 1px 4px #0007;padding-bottom:10px}.leaf h3{margin:0 0 10px;background:var(--c);color:#fff;font:400 22px/1.2 var(--a);text-transform:uppercase;padding:5px 12px 6px}.leaf ul{list-style:none;margin:0;padding:0 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{display:block;width:100%;aspect-ratio:5/6;min-height:0;padding:0;border:3px solid #fff;outline:1px solid #0003;box-shadow:0 1px 4px #0007;position:relative;background:#fff}.leaf li:nth-child(3n+1) button{transform:rotate(-1.6deg)}.leaf li:nth-child(3n+2) button{transform:rotate(1.2deg)}.mini{display:block;width:100%;height:100%;background-size:500% auto}
+.gap{display:grid;place-content:center;border:2px dashed #8b8671;outline:0;box-shadow:none;background:#efe9d4;color:#5f5a48;font:400 21px/1 var(--a)}.tot{display:grid;place-content:center}.tot b{font:400 26px/1 var(--a);color:var(--c)}
+.gold .slot:not(.gap){border-color:#f0c22c}.gold .slot:not(.gap)::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 8%,#ff9ad455 20%,#fff9b078 28%,#fff0 36%,#fff0 60%,#9affd05c 70%,#9ac8ff66 80%,#fff0 92%)}
+dialog{border:0;background:var(--paper);color:var(--ink);width:min(340px,calc(100vw - 32px));padding:16px;text-align:center;box-shadow:0 8px 30px #000a}dialog::backdrop{background:#0b0d12cc}dialog .slot{width:190px;margin:0 auto 12px;transform:rotate(-1.5deg)}dialog h3{margin:4px 0 8px;font:400 23px/1.2 var(--a);text-wrap:balance}dialog button{margin-top:14px}
+.keep p{text-wrap:pretty;max-width:36ch;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){.go .top{animation:tear .62s ease-in forwards;transform-origin:100% 8%}@keyframes tear{0%{transform:rotate(-2deg)}45%{transform:rotate(9deg)}100%{transform:translate(110px,-190px) rotate(64deg);opacity:0}}
+.go #go{animation:drop 1.3s ease-in forwards}@keyframes drop{0%,8%{transform:rotate(-2deg)}14%{transform:rotate(-3.4deg)}22%{transform:rotate(-1deg)}30%,62%{transform:rotate(-2deg);opacity:1}100%{transform:translateY(75vh) rotate(5deg);opacity:1}}
+.fan i{animation:f0 .75s .42s cubic-bezier(.2,1.2,.4,1) both}.fan i:nth-child(2){animation-name:f1;animation-delay:.47s}.fan i:nth-child(3){animation-name:f2;animation-delay:.52s}.fan i:nth-child(4){animation-name:f3;animation-delay:.57s}
+@keyframes f0{from{transform:translateY(40px)}to{transform:translate(-94px,-44px) rotate(-20deg)}}@keyframes f1{from{transform:translateY(40px)}to{transform:translate(-33px,-70px) rotate(-7deg)}}@keyframes f2{from{transform:translateY(40px)}to{transform:translate(33px,-70px) rotate(7deg)}}@keyframes f3{from{transform:translateY(40px)}to{transform:translate(94px,-44px) rotate(20deg)}}}
 #home .vs{color:var(--ink)}
 .dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.dots div{background:var(--paper);color:#0b6b2e;padding:3px 3px 4px;font:400 17px/1.2 var(--a)}.dots .pic{aspect-ratio:1;display:block}.dots .n{background:#0002;outline:2px dashed #1117;outline-offset:-2px;color:var(--ink)}.dots .n .pic{filter:grayscale(1);opacity:.35}
 .duel{background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left}.duel label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
@@ -134,18 +150,51 @@ const look=n=>{document.body.className=n===undefined?'':'pg r'+n};
 /* Challenge link: #beat-4-p3-Ryan means Ryan scored 4 on packet 3. Nothing is stored anywhere but the link. */
 const readDare=()=>{const m=/^#(?:warmup-)?(?:beat|reply)-([0-6])-p(\d{1,4})(?:-([A-Za-z]{1,12}))?$/.exec(location.hash);if(!m)return null;const num=+m[2];return num>=1&&num<=numOn(dayStr())+(TESTER||MODE?30:1)?{a:+m[1],num,name:m[3]||'Your mate'}:null};
 function begin(num,btn){
- if(btn){btn.disabled=true;(btn.querySelector('b')||btn).textContent='Opening…'}let went=false;
- /* the clock starts once the photos have loaded, or after 8 seconds */
- const go=()=>{if(went)return;went=true;g={num,pk:(num-1)%PACKS.length,day:dayStr(),picks:[],start:Date.now(),shown:false,via:!!(ch&&ch.num===num)};save();show()},im=new Image();im.onload=im.onerror=go;im.src=file(num);setTimeout(go,8000);
+ if(btn.disabled)return;btn.disabled=true;let went=false;
+ /* the clock starts once the packet is open and the photos have loaded (or after 8 seconds) */
+ const go=()=>{if(went)return;went=true;g={num,pk:(num-1)%PACKS.length,day:dayStr(),picks:[],start:Date.now(),shown:false,via:!!(ch&&ch.num===num)};save();show()};
+ const im=new Image(),loaded=new Promise(r=>{im.onload=im.onerror=r;im.src=file(num);setTimeout(r,8000)});
+ Promise.all([loaded,rip(num,btn)]).then(go);
+}
+/* tear the top off, stickers fan out, wrapper drops away */
+function rip(num,btn){
+ const box=btn.closest('.rip');if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches){(btn.querySelector('b')||btn).textContent='Opening…';return}
+ const edge=[...Array(21)].map((_,i)=>`${i*5}% ${(8+(i%2?1.1:-.3)+Math.sin(i*2.3)*.5).toFixed(1)}%`),top=btn.cloneNode(true);
+ top.removeAttribute('id');top.setAttribute('aria-hidden','true');top.classList.add('top');top.style.clipPath=`polygon(0 -5%,100% -5%,${[...edge].reverse().join()})`;
+ btn.style.clipPath=`polygon(${edge.join()},110% 105%,-10% 105%)`;box.append(top);
+ box.querySelector('.fan').innerHTML=[0,1,2,3].map(i=>`<i class="pic" style="background-image:url(${file(num)});background-position:${i*100/3}% 0"></i>`).join('');
+ box.classList.add('go');try{navigator.vibrate?.(35)}catch{}
+ return new Promise(r=>setTimeout(r,1350));
+}
+/* album = {packet index:[per page: 1 spotted, 0 missed]}. Spotted ones stay, even if the packet comes round again. */
+const TOTAL=PACKS.length*5,stuck=()=>Object.values(get('album')||{}).flat().filter(Boolean).length,albumWord=()=>`Your album: ${stuck()} of ${TOTAL}`;
+const stick=(pk,r,ok)=>{const a={...get('album')},p=[...(a[pk]||[])];p[r]=ok||p[r]?1:0;a[pk]=p;put('album',a)};
+const mini=(pk,r)=>`background-image:url(a1.webp);background-position:${r*25}% ${pk*100/(PACKS.length-1)}%`;
+let inAlbum=false;
+function openAlbum(){try{history.pushState({album:1},'')}catch{}inAlbum=true;album()}
+function closeAlbum(){if(!inAlbum)return;if(history.state?.album)history.back();else{inAlbum=false;show()}}
+addEventListener('popstate',()=>{if(inAlbum){inAlbum=false;show()}});
+function album(){
+ clearInterval(tick);scrollTo(0,0);look(2);const a=get('album')||{},n=stuck();
+ app.innerHTML=`<section id="album"><div class="cover"><h2>Your album</h2><b>${n} of ${TOTAL}</b><div class="bar"><i style="width:${n*100/TOTAL}%"></i></div><p>${n===TOTAL?'Full album. Frame it.':'Spot the fib and its sticker is yours. Miss it and there’s a gap.'}</p></div>${PACKS[0].map((q,r)=>{const got=PACKS.filter((_,k)=>a[k]?.[r]).length;
+ return`<section class="leaf r${r}${r===4?' gold':''}"><h3>${esc(q.name)}</h3><ul>${PACKS.map((_,k)=>{const v=a[k]?.[r];return`<li>${v?`<button class="slot" data-k="${k}" data-r="${r}" aria-label="Packet ${k+1}: ${esc(PACKS[k][r].claims[PACKS[k][r].fib])}"><span class="mini" style="${mini(k,r)}"></span></button>`:`<div class="slot gap">${v===0?'Need':k+1}</div>`}</li>`}).join('')}<li class="tot"><b>${got}/${PACKS.length}</b></li></ul></section>`}).join('')}<button id="shut">Close the album</button></section><dialog id="big"></dialog>`;
+ $('shut').onclick=closeAlbum;const big=$('big');
+ app.querySelectorAll('button.slot').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,r=+b.dataset.r,q=PACKS[k][r];
+  big.className='r'+r+(r===4?' gold':'');big.innerHTML=`<div class="slot"><span class="mini" style="${mini(k,r)}"></span></div><p>Packet ${k+1}, ${esc(q.name)}</p><h3>${score(q.claims[q.fib])}</h3><p>${esc(q.fact)}</p><button autofocus>Back to the album</button>`;big.querySelector('button').onclick=()=>big.close();big.showModal()});
+ big.onclick=e=>{if(e.target===big)big.close()};
 }
 function home(){
  look();const d=dayStr(),today=numOn(d),dn=get('done')||{},dare=ch&&!dn[ch.num]?ch:null,num=dare?dare.num:MODE?get('wp')||1:today;
- const run=dare||MODE==='mate.'?'':streakCard(num);
- app.innerHTML=`<section id="home"${run?' class="has"':''}>${lateVerdict()}${dare?`<div class="dare">Can you beat ${dare.name==='Your mate'?'your mate':esc(dare.name)}?<small>${esc(dare.name)} got ${dare.a}-${6-dare.a}. Same packet, same questions.</small></div>`:''}<button class="pack" id="go" aria-label="Flat Back Fib. Open the packet to play"><i></i><img src="packm.webp" width="800" height="1040" alt=""><i></i><b>${dare?'Take the challenge':'Open today’s packet'}</b></button>${run||'<p>Four stickers a page. One’s a fib. Twelve seconds to spot it.</p>'}<p class="no">Packet ${num}${num===today?', '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):''}</p></section>`;
+ const run=dare||MODE==='mate.'?'':streakCard(num),bk=!dare&&get('album');
+ app.innerHTML=`<section id="home" class="${run?'has ':''}${bk?'bk':''}">${lateVerdict()}${dare?`<div class="dare">Can you beat ${dare.name==='Your mate'?'your mate':esc(dare.name)}?<small>${esc(dare.name)} got ${dare.a}-${6-dare.a}. Same packet, same questions.</small></div>`:''}<div class="rip"><div class="fan" aria-hidden="true"></div><button class="pack" id="go" aria-label="Flat Back Fib. Open the packet to play"><i></i><img src="packm.webp" width="800" height="1040" alt=""><i></i><b>${dare?'Take the challenge':'Open today’s packet'}</b></button></div>${run||'<p>Four stickers a page. One’s a fib. Twelve seconds to spot it.</p>'}<p class="no">Packet ${num}${num===today?', '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):''}</p>${bk?`<button class="txt" id="al">${albumWord()}</button>`:''}</section>`;
+ if(bk)$('al').onclick=openAlbum;
  if(d<START&&!MODE){$('go').disabled=true;$('go').querySelector('b').textContent='Kicks off 1 January';return}
- new Image().src=file(num);$('go').onclick=()=>begin(num,$('go'));
+ new Image().src=file(num);const p=$('go');p.onclick=()=>begin(num,p);
+ /* a swipe across the packet opens it too */
+ let x0=null;p.onpointerdown=e=>{x0=e.clientX};p.onpointermove=e=>{if(x0!==null&&e.buttons&&Math.abs(e.clientX-x0)>45)begin(num,p)};p.onpointerup=p.onpointercancel=()=>{x0=null};
 }
 function show(){
+ inAlbum=false;
  clearInterval(tick);scrollTo(0,0);
  const over=g&&g.picks.length>=5&&!g.shown;
  if(!g||(over&&(g.day!==dayStr()||(ch&&!(get('done')||{})[ch.num])))){g=null;return home()}
@@ -161,7 +210,7 @@ function round(){
 }
 function answer(i){
  if(g.shown)return;clearInterval(tick);if(i>=0&&Date.now()-g.start>SECS*1000)i=-1;
- g.picks.push(i);g.shown=true;
+ g.picks.push(i);g.shown=true;{const r=g.picks.length-1;stick(g.pk,r,i===pack()[r].fib)}
  if(g.picks.length===5){put('done',{...get('done'),[g.num]:tally()});
   if(MODE==='warm.')addDay(dayOf(g.num));else if(!MODE&&g.num===numOn(g.day))addDay(g.day)}
  save();show();
@@ -189,7 +238,9 @@ function end(){
  ${run}
  <div class="duel"><label for="nm">Your name <input id="nm" maxlength="12" autocomplete="off" placeholder="First name, if you like"></label>${vs?`<a class="btn" id="back" target="_blank" rel="noopener">Send result to ${esc(vs.name).replace('Your','your')}</a>`:''}<a class="btn${vs?' alt':''}" id="wa" target="_blank" rel="noopener">Challenge ${vs?'another':'a'} mate on WhatsApp</a><button class="${vs?'txt':'alt'}" id="copy">${vs?'Copy result':'Copy challenge'}</button><textarea id="txt" aria-label="Text to copy" readonly hidden rows="4"></textarea></div>
  <div class="dots">${pack().map((r,i)=>{const k=g.picks[i]===r.fib;return`<div class="${k?'':'n'}"><span class="pic" style="${bg(i,r.fib)}"></span>${k?'Got':'Need'}</div>`}).join('')}</div>
- ${MODE?`<div class="two"><button id="again">Play again</button><button id="nextp">Packet ${g.num%PACKS.length+1}</button></div><p>Warm-up only. Play as often as you like.</p>`:today?`<p><span id="nx"></span></p>`:(get('done')||{})[numOn(dayStr())]?'<p>You’ve already played today’s packet.</p>':'<button id="now">Open today’s packet</button>'}${TESTER?'<div class="two"><button class="txt" id="skip">Testing: skip to tomorrow</button><button class="txt" id="try">Testing: be the mate</button></div>':''}</section>`;
+ <button class="alt" id="al">${albumWord()}</button>
+ ${MODE?`<div class="two"><button id="again">Play again</button><button id="nextp">Packet ${g.num%PACKS.length+1}</button></div><p>Warm-up only. Play as often as you like.</p>`:today?`<p><span id="nx"></span></p>`:(get('done')||{})[numOn(dayStr())]?'<p>You’ve already played today’s packet.</p>':'<button id="now">Open today’s packet</button>'}${TESTER?'<div class="two"><button class="txt" id="skip">Testing: skip to tomorrow</button><button class="txt" id="try">Testing: be the mate</button></div>':''}<details class="keep"><summary>Put the game on your home screen</summary><p>${/Android/i.test(navigator.userAgent)?'In Chrome, tap the three dots, then Add to home screen. If it offers Install or Create shortcut, either is fine.':/iPhone|iPad|iPod/.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen. If you see Open as Web App, switch it off, so your streak and album come with you.':'Open the game on your phone, then use the browser’s Share or menu button and pick Add to Home Screen.'}</p></details></section>`;
+ $('al').onclick=openAlbum;
  const set=()=>{$('wa').href='https://wa.me/?text='+encodeURIComponent(shareText());if(vs)$('back').href='https://wa.me/?text='+encodeURIComponent(replyText(vs));$('copy').textContent=vs?'Copy result':'Copy challenge'};
  $('nm').value=get('name')||'';$('nm').oninput=()=>{put('name',$('nm').value);set()};set();
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(vs?replyText(vs):shareText());$('copy').textContent='Copied'}catch{const t=$('txt');t.hidden=false;t.value=vs?replyText(vs):shareText();t.focus();t.select();$('copy').textContent='Select the text below to copy'}};
