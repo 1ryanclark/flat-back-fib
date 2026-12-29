@@ -76,7 +76,7 @@ details{margin-top:8px;font-size:15px;font-weight:500}summary{min-height:44px;di
 .gap{display:grid;place-content:center;border:2px dashed #8b8671;outline:0;box-shadow:none;background:#efe9d4;color:#5f5a48;font:400 21px/1 var(--a)}.tot{display:grid;place-content:center}.tot b{font:400 26px/1 var(--a);color:var(--c)}
 .gold .slot:not(.gap){border-color:#f0c22c}.gold .slot:not(.gap)::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 8%,#ff9ad455 20%,#fff9b078 28%,#fff0 36%,#fff0 60%,#9affd05c 70%,#9ac8ff66 80%,#fff0 92%)}
 dialog{border:0;background:var(--paper);color:var(--ink);width:min(340px,calc(100vw - 32px));padding:16px;text-align:center;box-shadow:0 8px 30px #000a}dialog::backdrop{background:#0b0d12cc}dialog .slot{width:190px;margin:0 auto 12px;transform:rotate(-1.5deg)}dialog h3{margin:4px 0 8px;font:400 23px/1.2 var(--a);text-wrap:balance}dialog button{margin-top:14px}
-.keep{text-align:left}.keep[open]{background:var(--paper);box-shadow:0 1px 4px #0007;padding:0 14px 12px;margin-bottom:84px}.keep ol{margin:0;padding-left:24px;display:grid;gap:10px;font-size:17px}.keep li::marker{font-weight:700}.keep p{margin-top:12px;font-size:16px}
+.keep{text-align:left}.keep .btn,.keep .txt{margin-top:12px}.keep .txt{color:var(--ink)}#bu[open]{margin-bottom:0}#bn{margin-top:6px;min-height:44px;font-size:18px;background:var(--yel)}.keep[open]{background:var(--paper);box-shadow:0 1px 4px #0007;padding:0 14px 12px;margin-bottom:84px}.keep ol{margin:0;padding-left:24px;display:grid;gap:10px;font-size:17px}.keep li::marker{font-weight:700}.keep p{margin-top:12px;font-size:16px}
 .ico{width:30px;height:30px;padding:4px;vertical-align:middle;margin:-4px 2px;background:#fff;border:1px solid #b5ae96;border-radius:50%;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:no-preference){.go .top{animation:tear .62s ease-in forwards;transform-origin:100% 8%}@keyframes tear{0%{transform:rotate(-2deg)}45%{transform:rotate(9deg)}100%{transform:translate(110px,-190px) rotate(64deg);opacity:0}}
 .go #go{animation:drop 1.1s ease-in forwards;will-change:transform}@keyframes drop{0%,8%{transform:rotate(-2deg)}14%{transform:rotate(-3.4deg)}22%{transform:rotate(-1deg)}30%,62%{transform:rotate(-2deg);opacity:1}100%{transform:translateY(110vh) rotate(5deg);opacity:1}}
@@ -138,8 +138,8 @@ const tally=()=>pack().reduce((t,r,i)=>{if(i<g.picks.length)t[g.picks[i]===r.fib
 const TITLES=[[3,'Squad player'],[7,'First name on the team sheet'],[14,'Club captain'],[30,'Testimonial booked']];
 const gap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const dayOf=n=>MODE==='warm.'?dayStr(n-1,START):dayStr();
-const streakAt=d=>{const s=get('streak');if(!s||!s.n)return{n:0,days:{}};const k=gap(s.last,d),y=dayStr(-1,d),cover=k===2&&(!s.sub||gap(s.sub,y)>=7);return k>=0&&(k<=1||cover)?{...s,days:s.days||{},cover}:{n:0,sub:s.sub,days:k<0?{}:s.days||{},was:k<0?0:s.n}};
-const addDay=d=>{const s=streakAt(d);if(s.n&&s.last===d)return;const y=dayStr(-1,d);put('streak',{n:s.n+1,last:d,sub:s.cover?y:s.sub,days:{...s.days,...(s.cover?{[y]:2}:{}),[d]:1}})};
+const streakAt=(d,s=get('streak'))=>{if(!s||!s.n)return{n:0,days:{}};const k=gap(s.last,d),y=dayStr(-1,d),cover=k===2&&(!s.sub||gap(s.sub,y)>=7);return k>=0&&(k<=1||cover)?{...s,days:s.days||{},cover}:{n:0,sub:s.sub,days:k<0?{}:s.days||{},was:k<0?0:s.n}};
+const nextRun=(d,old)=>{const s=streakAt(d,old);if(s.n&&s.last===d)return old;const y=dayStr(-1,d);return{n:s.n+1,last:d,sub:s.cover?y:s.sub,days:{...s.days,...(s.cover?{[y]:2}:{}),[d]:1}}},addDay=d=>put('streak',nextRun(d,get('streak')));
 const streakCard=num=>{
  const d=dayOf(num),s=streakAt(d),y=dayStr(-1,d);if(!s.n)return s.was>1?`<p>Your streak ended at ${s.was}. Start a new one today.</p>`:'';
  const played=s.last===d,now=TITLES.filter(t=>t[0]<=s.n).pop(),next=TITLES.find(t=>t[0]>s.n),more=next?`${next[0]-s.n} more to earn “${next[1]}”.`:'';
@@ -149,6 +149,37 @@ const streakCard=num=>{
 const bg=(n,i)=>`background-image:url(${file(g.num)});background-position:${i*100/3}% ${n*25}%`;
 const board=()=>{const[a,b]=tally();return`<div class="board"><span>Me</span><b>${a}-${b}</b><span>${ch&&ch.num===g.num?`${esc(ch.name)} got ${ch.a}-${6-ch.a}`:'The Nineties'}</span></div>`};
 const look=n=>{document.body.className=n===undefined?'':'pg r'+n};
+/* Backup link: #save-<streak>.<last day>.<sub day>.<last seven days>.<museum>.<packet>.<day>.<picks>.<check>
+   Everything is in the link. No name in it, and nothing is kept anywhere else. Restoring only ever adds. */
+const dateOf=n=>dayStr(n-1,START),sumOf=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))%1296,7).toString(36).padStart(2,'0');
+const saveLink=()=>{const s=get('streak')||{},a=get('album')||{},b=x=>x.toString(36),
+ t=[b(s.n||0),b(s.n?numOn(s.last):0),b(s.n&&s.sub?numOn(s.sub):0),[6,5,4,3,2,1,0].map(i=>s.n?s.days?.[dayStr(-i,s.last)]||0:0).join(''),
+ PACKS.map((_,k)=>b([0,1,2,3,4].reduce((t,r)=>t*3+(a[k]?.[r]===1?1:a[k]?.[r]===0?2:0),0)).padStart(2,'0')).join(''),b(g.num),b(numOn(g.day)),g.picks.map(p=>p<0?4:p).join('')].join('.');
+ return`${LINK}#${MODE?'warmup-':''}save-${t}.${sumOf(t)}`};
+const readSave=()=>{const m=/^#(?:warmup-)?save-(.*)$/.exec(location.hash);if(!m)return null;
+ const x=/^(([0-9a-z]{1,3})\.([0-9a-z]{1,3})\.([0-9a-z]{1,3})\.([012]{7})\.((?:[0-9a-z]{2})+)\.([0-9a-z]{1,3})\.([0-9a-z]{1,3})\.([0-4]{5}))\.([0-9a-z]{2})$/.exec(m[1]);if(!x||sumOf(x[1])!==x[10])return{bad:1};
+ const v=t=>parseInt(t,36),n=v(x[2]),last=v(x[3]),sub=v(x[4]),num=v(x[7]),day=v(x[8]),now=MODE?1e3:numOn(dayStr());if(n>last||last>now||day>now||sub>last||num<1)return{bad:1};
+ const album={};PACKS.forEach((_,k)=>{let t=v(x[6].slice(k*2,k*2+2)||'0'),p=[];for(let r=4;r>=0;r--){p[r]=[null,1,0][t%3];t=Math.floor(t/3)}if(p.some(c=>c!==null))album[k]=p});
+ const days={};[...x[5]].forEach((c,i)=>{if(+c)days[dayStr(i-6,dateOf(last))]=+c});
+ return{streak:n?{n,last:dateOf(last),...(sub?{sub:dateOf(sub)}:{}),days}:null,album,num,day:dateOf(day),picks:[...x[9]].map(c=>c==='4'?-1:+c)}};
+/* two streaks: carry the older one on through the days played since. Never end up with less than either still has. */
+const joinRuns=(a,b)=>{if(!a?.n||!b?.n)return a?.n?a:b;const[o,r]=a.last<=b.last?[a,b]:[b,a];
+ const j=Object.keys(r.days||{}).filter(d=>d>o.last&&r.days[d]===1).sort().reduce((s,d)=>nextRun(d,s),o),w=j.last===r.last&&j.n>r.n?j:r;return{...w,days:{...o.days,...r.days,...w.days}}};
+const joinAlbums=(a,b)=>{const o={...a};for(const k in b)o[k]=[0,1,2,3,4].map(r=>{const x=a[k]?.[r],y=b[k][r];return x||y?1:x??y??null});return o};
+const count=a=>Object.values(a).flat().filter(Boolean).length;
+function restore(){
+ clearInterval(tick);scrollTo(0,0);look();inAlbum=false;const v=readSave(),leave=()=>{try{history.replaceState(null,'',location.pathname+location.search+(MODE==='warm.'?'#warmup':''))}catch{}show()};
+ const card=(h,p,b)=>{app.innerHTML=`<section id="home"><div class="run"><b>${h}</b><p>${p}</p></div>${b}</section>`};
+ if(v.bad){card('That link’s been in a tackle','Part of the backup is missing or changed. Go back to the message and tap the whole link.','<button id="no">Play the game</button>');$('no').onclick=leave;return}
+ const today=MODE==='warm.'?v.streak?.last||START:dayStr(),old=get('streak'),run=joinRuns(old,v.streak),al=joinAlbums(get('album')||{},v.album),live=x=>x?streakAt(x.last>today?x.last:today,x).n:0,was=live(old),will=live(run),kit=count(al),had=stuck();
+ if(will<=was&&kit<=had){card('Nothing to bring back',`This phone already has everything in that backup: ${kit} of ${TOTAL} in the museum${was?` and ${was} in a row`:''}.`,'<button id="no">Carry on</button>');$('no').onclick=leave;return}
+ card('Found your backup',`${will?`${will} in a row and `:''}${kit} of ${TOTAL} in the museum.${!will&&v.streak?' The streak has run out since you saved it, but the museum hasn’t.':''} Only bring it back if it’s yours.`,'<button id="yes">Bring it back</button><button class="txt" id="no">No thanks</button>');
+ $('no').onclick=leave;$('yes').onclick=()=>{
+  if(run)put('streak',run);put('album',al);
+  /* today's packet was already played on the old phone, so it can't be played twice */
+  if(!MODE&&v.day===dayStr()&&!(get('done')||{})[v.num]&&!g){g={num:v.num,pk:(v.num-1)%PACKS.length,day:v.day,picks:v.picks,start:0,shown:false};put('done',{...get('done'),[v.num]:tally()});save()}
+  leave()};
+}
 /* Challenge link: #beat-4-p3-Ryan means Ryan scored 4 on packet 3. Nothing is stored anywhere but the link. */
 const readDare=()=>{const m=/^#(?:warmup-)?(?:beat|reply)-([0-6])-p(\d{1,4})(?:-([A-Za-z]{1,12}))?$/.exec(location.hash);if(!m)return null;const num=+m[2];return num>=1&&num<=numOn(dayStr())+(TESTER||MODE?30:1)?{a:+m[1],num,name:m[3]||'Your mate'}:null};
 function begin(num,btn){
@@ -259,8 +290,12 @@ function end(){
  <div class="duel"><label for="nm">Your name <input id="nm" maxlength="12" autocomplete="off" placeholder="First name, if you like"></label>${vs?`<a class="btn" id="back" target="_blank" rel="noopener">Send result to ${esc(vs.name).replace('Your','your')}</a>`:''}<a class="btn${vs?' alt':''}" id="wa" target="_blank" rel="noopener">Challenge ${vs?'another':'a'} mate on WhatsApp</a><button class="${vs?'txt':'alt'}" id="copy">${vs?'Copy result':'Copy challenge'}</button><textarea id="txt" aria-label="Text to copy" readonly hidden rows="4"></textarea></div>
  <div class="dots">${pack().map((r,i)=>{const k=g.picks[i]===r.fib;return`<div class="${k?'':'n'}"><span class="pic" style="${bg(i,r.fib)}"></span>${k?'Got':'Need'}</div>`}).join('')}</div>
  <button class="alt" id="al">${albumWord()}</button>
- ${MODE?`<div class="two"><button id="again">Play again</button><button id="nextp">Packet ${g.num%PACKS.length+1}</button></div><p>Warm-up only. Play as often as you like.</p>`:today?`<p><span id="nx"></span></p>`:(get('done')||{})[numOn(dayStr())]?'<p>You’ve already played today’s packet.</p>':'<button id="now">Open today’s packet</button>'}${TESTER?'<div class="two"><button class="txt" id="skip">Testing: skip to tomorrow</button><button class="txt" id="try">Testing: be the mate</button></div>':''}<details class="keep"><summary>Put the game on your home screen</summary>${homeSteps()}</details></section>`;
- $('al').onclick=openAlbum;app.querySelector('.keep').ontoggle=e=>{if(e.target.open)e.target.scrollIntoView({block:'center'})};
+ ${MODE?`<div class="two"><button id="again">Play again</button><button id="nextp">Packet ${g.num%PACKS.length+1}</button></div><p>Warm-up only. Play as often as you like.</p>`:today?`<p><span id="nx"></span></p>`:(get('done')||{})[numOn(dayStr())]?'<p>You’ve already played today’s packet.</p>':'<button id="now">Open today’s packet</button>'}${TESTER?'<div class="two"><button class="txt" id="skip">Testing: skip to tomorrow</button><button class="txt" id="try">Testing: be the mate</button></div>':''}${MODE==='mate.'?'':`<details class="keep" id="bu"><summary>Back up my streak and museum</summary><p>New phone, or cleared your browser? This brings it all back. Send yourself the link, then tap it if you ever need it.</p><a class="btn" id="bw" target="_blank" rel="noopener">Send it to myself on WhatsApp</a><button class="txt" id="bc">Copy the link instead</button><p>It saves things as they are today, so do it again now and then.</p></details>`}<details class="keep"><summary>Put the game on your home screen</summary>${homeSteps()}</details></section>`;
+ $('al').onclick=openAlbum;app.querySelectorAll('.keep').forEach(k=>k.ontoggle=()=>{if(k.open){app.querySelectorAll('.keep').forEach(x=>{if(x!==k)x.open=false});k.scrollIntoView({block:'center'})}});
+ if($('bu')){const u=saveLink(),n=run?streakAt(dayOf(g.num)).n:0,t=`My Flat Back Fib backup, packet ${g.num}: ${n?`${n} in a row, `:''}${stuck()} of ${TOTAL} in the museum.\n\nLost it? Tap this to get it back: ${u}`;$('bw').href='https://wa.me/?text='+encodeURIComponent(t);
+  $('bc').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('bc').textContent='Copied. Paste it somewhere safe.'}catch{const x=$('txt');x.hidden=false;x.value=u;x.focus();x.select()}};
+  /* offered in the streak card on the days a title is won */
+  if(n&&TITLES.some(x=>x[0]===n)){const b=document.createElement('button');b.className='alt';b.id='bn';b.textContent=`Back up your ${n}-day streak`;b.onclick=()=>{$('bu').open=true};app.querySelector('.run').append(b)}}
  const set=()=>{$('wa').href='https://wa.me/?text='+encodeURIComponent(shareText());if(vs)$('back').href='https://wa.me/?text='+encodeURIComponent(replyText(vs));$('copy').textContent=vs?'Copy result':'Copy challenge'};
  $('nm').value=get('name')||'';$('nm').oninput=()=>{put('name',$('nm').value);set()};set();
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(vs?replyText(vs):shareText());$('copy').textContent='Copied'}catch{const t=$('txt');t.hidden=false;t.value=vs?replyText(vs):shareText();t.focus();t.select();$('copy').textContent='Select the text below to copy'}};
@@ -271,8 +306,9 @@ function end(){
  if(TESTER){$('skip').onclick=()=>{put('skip',(get('skip')||0)+1);g=null;ch=null;put('game',null);show()};
   $('try').onclick=()=>{const d={...get('done')};delete d[g.num];put('done',d);ch={a:tally()[0],num:g.num,name:(get('name')||'').replace(/[^A-Za-z]/g,'').slice(0,12)||'Your mate'};g=null;put('game',null);show()}}
 }
-const start=d=>{if(MODE&&!d?.g&&!/reply/.test(location.hash)){const o=get('game');if(o&&o.picks.length>=5&&!o.shown){put('game',null);put('done',{})}}g=d?.g||get('game')||null;if(g){g.num??=numOn(g.day);if(!PACKS[g.pk]||(g.num-1)%PACKS.length!==g.pk)g=null}ch=readDare()||d?.ch||null;show()};
-addEventListener('hashchange',()=>{if(modeOf(location.hash)!==MODE)return location.reload();const c=readDare();if(c){ch=c;if(!g||(g.picks.length>=5&&!g.shown))show()}});
+const go=()=>/^#(?:warmup-)?save-/.test(location.hash)?restore():show();
+const start=d=>{if(MODE&&!d?.g&&!/reply/.test(location.hash)){const o=get('game');if(o&&o.picks.length>=5&&!o.shown){put('game',null);put('done',{})}}g=d?.g||get('game')||null;if(g){g.num??=numOn(g.day);if(!PACKS[g.pk]||(g.num-1)%PACKS.length!==g.pk)g=null}ch=readDare()||d?.ch||null;go()};
+addEventListener('hashchange',()=>{if(modeOf(location.hash)!==MODE)return location.reload();if(/^#(?:warmup-)?save-/.test(location.hash))return restore();const c=readDare();if(c){ch=c;if(!g||(g.picks.length>=5&&!g.shown))show()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!g||(g.day!==dayStr()&&g.picks.length>=5&&!g.shown)))show()});
 window.claude?.hot?.snapshot?.(()=>({g,ch}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
