@@ -40,6 +40,8 @@ button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0007}.al
 .st:active{transform:scale(.97)}
 .st span{position:relative;width:100%;padding:52px 8px 8px;color:#fff;font:700 clamp(18px,5.4vw,22px)/1.1 var(--b);background:linear-gradient(#0000,#000a 38%,#000d);text-wrap:pretty}.st span b{font-weight:700;white-space:nowrap}
 .pic{background-size:400% auto;background-repeat:no-repeat}
+.play li{container-type:size}
+@supports(width:1cqw){.play .st{--w:calc(100cqw - 10px);--h:calc(100cqh - 10px);--t:calc(max(var(--h),1.5*var(--w)) + 2px);background-size:calc(var(--t)*8/3) calc(var(--t)*5)!important;background-position:calc((var(--w) - var(--t)*2/3)/2 - var(--i)*var(--t)*2/3) calc((var(--h) - var(--t))/2 - var(--n)*var(--t))!important}}
 .gold .st{border-color:#f0c22c}.gold .st::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 8%,#ff9ad43d 20%,#fff9b05c 27%,#fff0 34%,#fff0 66%,#9affd042 74%,#9ac8ff4d 82%,#fff0 92%)}
 /* the answer */
 .ans{background:var(--paper);margin-top:12px;padding:12px;box-shadow:0 1px 4px #0007;display:grid;grid-template-columns:43% minmax(0,1fr);gap:9px 12px}
@@ -248,7 +250,7 @@ function show(){
 const score=c=>esc(c).replace(/\d+-\d+/g,'<b>$&</b>');
 function round(){
  const n=g.picks.length,r=pack()[n];look(n);
- app.innerHTML=`${board()}<div class="head"><div><h2>${esc(r.name)}</h2><p>${r.gold?'Last page, worth two':`Page ${n+1} of 5`}</p></div><b class="sec" id="sec" aria-hidden="true">${SECS}</b></div><div class="time" role="timer" aria-label="${SECS} seconds to tap the fib"><i></i></div><ul class="play${r.gold?' gold':''}">${r.claims.map((c,i)=>`<li><button class="st pic" data-i="${i}" style="${bg(n,i)}"><span>${score(c)}</span></button></li>`).join('')}</ul>`;
+ app.innerHTML=`${board()}<div class="head"><div><h2>${esc(r.name)}</h2><p>${r.gold?'Last page, worth two':`Page ${n+1} of 5`}</p></div><b class="sec" id="sec" aria-hidden="true">${SECS}</b></div><div class="time" role="timer" aria-label="${SECS} seconds to tap the fib"><i></i></div><ul class="play${r.gold?' gold':''}">${r.claims.map((c,i)=>`<li><button class="st pic" data-i="${i}" style="${bg(n,i)};--i:${i};--n:${n}"><span>${score(c)}</span></button></li>`).join('')}</ul>`;
  app.querySelectorAll('.st').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
  const bar=app.querySelector('.time i'),step=()=>{const left=SECS*1000-(Date.now()-g.start);if(left<=0)return answer(-1);bar.style.transform=`scaleX(${Math.min(1,left/(SECS*1000))})`;$('sec').textContent=Math.min(SECS,Math.ceil(left/1000));document.body.classList.toggle('low',left<3000)};
  tick=setInterval(step,100);step();
