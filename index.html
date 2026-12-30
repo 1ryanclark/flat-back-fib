@@ -85,7 +85,7 @@ dialog{border:0;background:var(--paper);color:var(--ink);width:min(340px,calc(10
 #home:has(.go)>:not(.rip){opacity:0;transition:opacity .3s .5s}.go .fan i{animation:f0 .6s .34s cubic-bezier(.2,1.2,.4,1) both}.go .fan i:nth-child(2){animation-name:f1;animation-delay:.38s}.go .fan i:nth-child(3){animation-name:f2;animation-delay:.42s}.go .fan i:nth-child(4){animation-name:f3;animation-delay:.46s}
 @keyframes f0{from{transform:translateY(40px)}to{transform:translate(-94px,-44px) rotate(-20deg)}}@keyframes f1{from{transform:translateY(40px)}to{transform:translate(-33px,-70px) rotate(-7deg)}}@keyframes f2{from{transform:translateY(40px)}to{transform:translate(33px,-70px) rotate(7deg)}}@keyframes f3{from{transform:translateY(40px)}to{transform:translate(94px,-44px) rotate(20deg)}}}
 #home .vs{color:var(--ink)}
-.dots{display:grid;grid-template-columns:repeat(5,30px);gap:4px}.dots .pic{height:36px;display:block}.dots .n{filter:grayscale(1);opacity:.3}#al:has(.dots){justify-content:space-between;gap:10px;font-size:20px;padding:7px 12px}.more{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#big .by{font-size:13px;font-weight:500;overflow-wrap:anywhere}#big .by a{color:inherit}#home .keep{margin:0;font-size:14px;text-align:center}#home .keep summary{min-height:36px}#home .keep[open]{color:var(--ink);margin:0 0 12px;padding:0 14px 12px}.more #pc{grid-column:1/-1}.more .keep{margin:0;font-size:15px}.more .keep[open]{grid-column:1/-1}.more summary{line-height:1.2;text-wrap:balance}.duel>p{font-weight:600;font-size:15px;text-align:center}#al .dots{flex:none}#al span:last-child{text-wrap:balance}@media(max-width:350px){#al:has(.dots){font-size:18px}#al .dots{grid-template-columns:repeat(5,24px)}#al .dots .pic{height:29px}}#end{gap:9px;padding-top:8px}#end .lead{font-size:18px}#end .trio{width:88%;margin-inline:auto}
+.dots{display:grid;grid-template-columns:repeat(5,30px);gap:4px}.dots .pic{height:36px;display:block}.dots .n{filter:grayscale(1);opacity:.3}#al:has(.dots){justify-content:space-between;gap:10px;font-size:20px;padding:7px 12px}.more{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#home .nc{display:inline;width:auto;min-height:0;margin:0;padding:6px 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-decoration:underline;text-transform:none}#big .by{font-size:13px;font-weight:500;overflow-wrap:anywhere}#big .by a{color:inherit}#home .keep{margin:0;font-size:14px;text-align:center}#home .keep summary{min-height:36px}#home .keep[open]{color:var(--ink);margin:0 0 12px;padding:0 14px 12px}.more #pc{grid-column:1/-1}.more .keep{margin:0;font-size:15px}.more .keep[open]{grid-column:1/-1}.more summary{line-height:1.2;text-wrap:balance}.duel>p{font-weight:600;font-size:15px;text-align:center}#al .dots{flex:none}#al span:last-child{text-wrap:balance}@media(max-width:350px){#al:has(.dots){font-size:18px}#al .dots{grid-template-columns:repeat(5,24px)}#al .dots .pic{height:29px}}#end{gap:9px;padding-top:8px}#end .lead{font-size:18px}#end .trio{width:88%;margin-inline:auto}
 .duel{background:var(--paper);padding:12px;display:grid;gap:9px;text-align:left}.duel label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
 input{font:600 17px/1.2 var(--b);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;height:44px;padding:0 10px;width:100%}
 textarea{width:100%;font:16px/1.3 Arial;padding:8px}
@@ -235,7 +235,7 @@ function album(){
 function home(){
  look();const d=dayStr(),today=numOn(d),dn=get('done')||{},dare=ch&&!dn[ch.num]?ch:null,num=dare?dare.num:MODE?get('wp')||1:today;
  const run=dare||MODE==='mate.'?'':streakCard(num),bk=!dare&&get('album');
- app.innerHTML=`<section id="home" class="${run?'has ':''}${bk?'bk':''}">${lateVerdict()}${dare?`<div class="dare">Can you beat ${dare.name==='Your mate'?'your mate':esc(dare.name)}?<small>${esc(dare.name)} got ${dare.a}-${6-dare.a}. Same packet, same questions.</small></div>`:''}<div class="rip"><div class="fan" aria-hidden="true"></div><button class="pack" id="go" aria-label="Flat Back Fib. Open the packet to play"><i></i><img src="pack90.webp" width="800" height="1040" alt=""><i></i><b>${dare?'Take the challenge':'Open today’s packet'}</b></button></div>${run||`<p>Four stickers a page. One’s a fib. ${SECS} seconds to spot it.</p>`}<p class="no">Packet ${num}${num===today?', '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):''}</p>${bk?`<button class="txt" id="al">${albumWord()}</button>`:''}<details class="keep" id="pc"><summary>Photos and credits</summary>${ABOUT}</details></section>`;
+ app.innerHTML=`<section id="home" class="${run?'has ':''}${bk?'bk':''}">${lateVerdict()}${dare?`<div class="dare">Can you beat ${dare.name==='Your mate'?'your mate':esc(dare.name)}?<small>${esc(dare.name)} got ${dare.a}-${6-dare.a}. Same packet, same questions.</small></div>`:''}<div class="rip"><div class="fan" aria-hidden="true"></div><button class="pack" id="go" aria-label="Flat Back Fib. Open the packet to play"><i></i><img src="pack90.webp" width="800" height="1040" alt=""><i></i><b>${dare?'Take the challenge':'Open today’s packet'}</b></button></div>${run||`<p>Four stickers a page. One’s a fib. ${SECS} seconds to spot it.</p>`}<p class="no">Packet ${num}${num===today?', '+new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):''}</p>${bk?`<button class="txt" id="al">${albumWord()}</button>`:''}<details class="keep" id="pc"><summary>Photos, credits and privacy</summary>${ABOUT.replace(/(class="nc"[^>]*>)[^<]*/,(m,a)=>a+countWord())}</details></section>`;
  if(bk)$('al').onclick=openAlbum;
  if(d<START&&!MODE){$('go').disabled=true;$('go').querySelector('b').textContent='Kicks off 1 January';return}
  /* the stickers wait behind the packet, so the photos are already drawn when it opens */
@@ -262,14 +262,21 @@ function answer(i){
  if(g.shown)return;clearInterval(tick);if(i>=0&&Date.now()-g.start>SECS*1000)i=-1;
  g.picks.push(i);g.shown=true;{const r=g.picks.length-1;stick(g.pk,r,i===pack()[r].fib)}
  if(g.picks.length===5){put('done',{...get('done'),[g.num]:tally()});
-  if(MODE==='warm.')addDay(dayOf(g.num));else if(!MODE&&g.num===numOn(g.day))addDay(g.day)}
+  if(MODE==='warm.')addDay(dayOf(g.num));else if(!MODE&&g.num===numOn(g.day))addDay(g.day);turnstile('finished-'+Object.keys(get('done')).length+'-packets')}
  save();show();
 }
 const lad=(i,ok)=>`<i class="lad" style="background-position:${i*50}% ${ok?0:100}%"></i>`;
 const CONTACT=''; /* put an email address between the quotes to show the "wrong credit?" line */
+/* Counts only: how many phones open, finish and share. No name, score or ID is sent, nothing from the warm-up, and nothing if the player opts out.
+   Each thing is counted once a phone (or once a day for opening). */
+const COUNTER='https://packetoffibs.goatcounter.com/count';
+const turnstile=(what,once=what)=>{try{if(MODE||TESTER||location.hostname!=='packetoffibs.com'||navigator.webdriver||get('nocount'))return;const k=get('counted')||{};if(k[once])return;put('counted',{...k,[once]:1});
+ navigator.sendBeacon(`${COUNTER}?e=true&ns=true&p=${encodeURIComponent(what)}&t=${encodeURIComponent(what)}&rnd=${Math.random().toString(36).slice(2,7)}`)}catch{}};
+const countWord=()=>get('nocount')?'Count me again':'Don’t count me';
 const NOTE='Photos cropped, recoloured and printed with dots. Our versions carry the same licences. They show the place or the thing, not the actual event.',
  OOPS=CONTACT?` Spotted a wrong credit, or is this your photo? Email <a href="mailto:${CONTACT}">${CONTACT}</a> and we’ll fix it or take it down.`:'',
- ABOUT=`<p>Photos are from Wikimedia Commons, used under open licences. We crop, recolour and print them with dots. Each page’s credits appear with its answers.${OOPS}</p>`;
+ ABOUT=`<p>Photos are from Wikimedia Commons, used under open licences. We crop, recolour and print them with dots. Each page’s credits appear with its answers.${OOPS}</p><p>We count how many phones open, finish and share the game, using GoatCounter. No cookies, and your name and scores aren’t sent. <button class="nc" type="button">${countWord()}</button></p>`;
+app.addEventListener('click',e=>{const b=e.target.closest('.nc');if(b){put('nocount',!get('nocount'));b.textContent=countWord()}else if(e.target.closest('#wa,#back,#copy'))turnstile('shared')});
 const cc=c=>`<a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[3])}</a>, ${esc(c[0])}, ${c[4]?`<a href="${c[4]}" target="_blank" rel="noopener">${esc(c[1])}</a>`:esc(c[1])}`;
 function reveal(){
  const n=g.picks.length-1,r=pack()[n],p=g.picks[n],ok=p===r.fib,t=ok?HIT[n]:p<0?'Out of time.':MISS[n];look(n);
@@ -319,7 +326,7 @@ function end(){
   $('try').onclick=()=>{const d={...get('done')};delete d[g.num];put('done',d);ch={a:tally()[0],num:g.num,name:(get('name')||'').replace(/[^A-Za-z]/g,'').slice(0,12)||'Your mate'};g=null;put('game',null);show()}}
 }
 const go=()=>/^#(?:warmup-)?save-/.test(location.hash)?restore():show();
-const start=d=>{if(MODE&&!d?.g&&!/reply/.test(location.hash)){const o=get('game');if(o&&o.picks.length>=5&&!o.shown){put('game',null);put('done',{})}}g=d?.g||get('game')||null;if(g){g.num??=numOn(g.day);if(!PACKS[g.pk]||(g.num-1)%PACKS.length!==g.pk)g=null}ch=readDare()||d?.ch||null;go()};
+const start=d=>{if(MODE&&!d?.g&&!/reply/.test(location.hash)){const o=get('game');if(o&&o.picks.length>=5&&!o.shown){put('game',null);put('done',{})}}g=d?.g||get('game')||null;if(g){g.num??=numOn(g.day);if(!PACKS[g.pk]||(g.num-1)%PACKS.length!==g.pk)g=null}ch=readDare()||d?.ch||null;turnstile('opened','opened-'+dayStr());if(ch)turnstile('opened-a-challenge');go()};
 addEventListener('hashchange',()=>{if(modeOf(location.hash)!==MODE)return location.reload();if(/^#(?:warmup-)?save-/.test(location.hash))return restore();const c=readDare();if(c){ch=c;if(!g||(g.picks.length>=5&&!g.shown))show()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!g||(g.day!==dayStr()&&g.picks.length>=5&&!g.shown)))show()});
 window.claude?.hot?.snapshot?.(()=>({g,ch}));
