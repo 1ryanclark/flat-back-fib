@@ -296,7 +296,7 @@ const marks=()=>`${pack().map((r,i)=>g.picks[i]===r.fib?(r.gold?'🏆':'⚽'):'�
 const packName=()=>`Flat Back Fib, packet ${g.num}${MODE?' (warm-up)':` (${new Date(dayStr(g.num-1,START)+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')})`}`;
 const replyText=v=>{const a=tally()[0],n=v.name==='Your mate'?'':v.name;return`${a>v.a?`I beat you${n?', '+n:''}! ${a}-${v.a} to me.`:a<v.a?`You win${n?', '+n:''}. ${v.a}-${a} to you.`:`Honours even${n?', '+n:''}. ${a} each.`}\n${marks()}\n\n${packName()}\nRematch on the next one? ${dareLink('reply')}`};
 const shareText=()=>{const[a,b]=tally(),n=(get('name')||'').trim().slice(0,12),run=(MODE==='warm.'||(!MODE&&g.num===numOn(dayStr())))?streakAt(dayOf(g.num)).n:0;
- return`${n||'Me'} ${a}-${b} The Nineties. ${a===0?'Please send help.':a===1?'Surely you can beat that?':'Can you beat it?'}\n${marks()}${run>1?`\n🔥 ${run}-day streak`:''}\n\n${packName()}\nFour 90s football stories a page. One’s made up.\nFree, no sign-up: ${dareLink()}`};
+ return`${n||'Me'} ${a}-${b} The Nineties${run>1?` 🔥${run}`:''}\n${marks().replace(' (🏆 counts double)','')}\nFlat Back Fib, packet ${g.num}${MODE?' (warm-up)':''}. ${a===0?'Please send help.':a===1?'Surely you can beat that?':'Can you beat it?'}\n${dareLink()}`};
 const ico=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I={lines:ico('M4 7h16M4 12h16M4 17h10'),share:ico('M12 15V3M8 7l4-4 4 4M8 10H5v11h14V10h-3'),plus:ico('M4 4h16v16H4zM12 8v8M8 12h8'),dots:ico('M12 5h.01M12 12h.01M12 19h.01')};
 const homeSteps=()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u),li=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
